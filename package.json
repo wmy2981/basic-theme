@@ -1,6 +1,6 @@
 {
   "name": "basic-theme-siyuan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Basic Theme (经典思源) - Pure CSS SiYuan theme restoring pre-#22056 built-in styles",
   "type": "module",
