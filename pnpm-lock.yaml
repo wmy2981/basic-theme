@@ -8,9 +8,6 @@ importers:
 
   .:
     devDependencies:
-      playwright:
-        specifier: ^1.52.0
-        version: 1.66.0
       sharp:
         specifier: ^0.35.5
         version: 0.35.5
@@ -186,16 +183,6 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  playwright-core@1.66.0:
-    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
-    engines: {node: '>=20'}
-    hasBin: true
-
-  playwright@1.66.0:
-    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
-    engines: {node: '>=20'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -327,12 +314,6 @@ snapshots:
     optional: true
 
   detect-libc@2.1.2: {}
-
-  playwright-core@1.66.0: {}
-
-  playwright@1.66.0:
-    dependencies:
-      playwright-core: 1.66.0
 
   semver@7.8.6: {}
 

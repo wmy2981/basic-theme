@@ -11,7 +11,6 @@ const MANIFEST_PATH = path.join(ROOT, "theme.json");
 const CSS_PATH = path.join(ROOT, "theme.css");
 
 const ICON_MAX_BYTES = 64 * 1024;
-const PREVIEW_MAX_BYTES = 512 * 1024;
 
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_SIGNATURE = 0x02014b50;
@@ -186,10 +185,13 @@ if (readmeField === null || typeof readmeField !== "object" || Array.isArray(rea
 }
 
 const iconName = manifest.icon || "icon.png";
-const previewName = manifest.preview
-    || (fs.existsSync(path.join(ROOT, "assets", "preview.png")) ? "preview.png" : "");
 
-for (const [field, value] of [["icon", manifest.icon], ["preview", manifest.preview]]) {
+// 本项目不提供预览图，theme.json 不得声明 preview 字段
+if (manifest.preview !== undefined) {
+    problems.push("theme.json must not declare preview; this theme ships without a preview image");
+}
+
+for (const [field, value] of [["icon", manifest.icon]]) {
     if (value === undefined) {
         continue;
     }
@@ -230,15 +232,13 @@ const required = [
     // 集市要求包根必须有 README.md（大小写敏感），与 readme 字段声明无关
     "README.md",
     iconName,
-    ...(previewName ? [previewName] : []),
     ...readmes,
 ];
 const requiredSet = new Set(required);
 
-// 集市限制：icon <= 64 KiB，preview <= 512 KiB
+// 集市限制：icon <= 64 KiB
 const imageLimits = new Map([
     [iconName, ICON_MAX_BYTES],
-    ...(previewName ? [[previewName, PREVIEW_MAX_BYTES]] : []),
 ]);
 
 const zip = fs.readFileSync(ZIP);

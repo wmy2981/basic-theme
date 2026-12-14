@@ -4,8 +4,6 @@
 
 一款面向 [思源笔记](https://github.com/siyuan-note/siyuan) 的纯样式主题，将内置 **浅色（Daylight）** 与 **深色（Midnight）** 主题的配色及界面样式完整还原至 [siyuan-note/siyuan#22056](https://github.com/siyuan-note/siyuan/issues/22056) 视觉改版之前的经典外观。
 
-![经典思源预览](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme-siyuan@main/assets/preview.png)
-
 ## 特性
 
 - **纯 CSS 零脚本**：不包含任何 JavaScript（不引入已废弃的 `theme.js`），轻量稳定，符合思源官方主题与集市规范。
@@ -33,11 +31,8 @@ pnpm run build
 # 校验 theme.json、theme.css、图片格式/体积上限与 package.zip 结构
 pnpm run verify:package
 
-# 修改 assets/icon.svg 或 assets/preview.html 后重新渲染图标与预览图
-pnpm install
-pnpm exec playwright install chromium
+# 修改 assets/icon.svg 后重新渲染图标（首次需先 pnpm install）
 pnpm run render:icon
-pnpm run render:preview
 ```
 
 ## 许可证

@@ -12,23 +12,19 @@ const MANIFEST_PATH = path.join(ROOT, "theme.json");
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 
-/** 按 theme.json 声明查找 assets/ 中的图标与预览图，声明但缺失时直接报错。 */
+/** 按 theme.json 声明查找 assets/ 中的图标，声明但缺失时直接报错。 */
 function imageAssets() {
-    return [
-        ["icon", "icon.png"],
-        ["preview", "preview.png"],
-    ].flatMap(([field, defaultName]) => {
-        const declared = manifest[field];
-        const name = declared || (fs.existsSync(path.join(ROOT, "assets", defaultName)) ? defaultName : "");
-        if (!name) {
-            return [];
-        }
-        const source = path.join(ROOT, "assets", name);
-        if (!fs.existsSync(source)) {
-            throw new Error(`theme.json declares ${field} as ${name}, but ${path.relative(ROOT, source)} does not exist`);
-        }
-        return [{source, name}];
-    });
+    const defaultName = "icon.png";
+    const declared = manifest.icon;
+    const name = declared || (fs.existsSync(path.join(ROOT, "assets", defaultName)) ? defaultName : "");
+    if (!name) {
+        return [];
+    }
+    const source = path.join(ROOT, "assets", name);
+    if (!fs.existsSync(source)) {
+        throw new Error(`theme.json declares icon as ${name}, but ${path.relative(ROOT, source)} does not exist`);
+    }
+    return [{source, name}];
 }
 
 /** 收集生产包内的全部静态文件。 */

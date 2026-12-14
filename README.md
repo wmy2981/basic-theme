@@ -4,8 +4,6 @@
 
 A pure CSS theme for [SiYuan](https://github.com/siyuan-note/siyuan) that restores both the built-in **Daylight** (light) and **Midnight** (dark) visual styles to the classic appearance before [siyuan-note/siyuan#22056](https://github.com/siyuan-note/siyuan/issues/22056).
 
-![Basic Theme Preview](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme-siyuan@main/assets/preview.png)
-
 ## Features
 
 - **Pure CSS, zero scripts**: Contains no JavaScript (`theme.js` is not used). Lightweight and compliant with SiYuan's official theme and Bazaar specifications.
@@ -33,11 +31,8 @@ pnpm run build
 # Verify theme.json, theme.css, image format/size limits, and package.zip layout
 pnpm run verify:package
 
-# Re-render icon.png / preview.png after editing assets/icon.svg or assets/preview.html
-pnpm install
-pnpm exec playwright install chromium
+# Re-render icon.png after editing assets/icon.svg (requires pnpm install first)
 pnpm run render:icon
-pnpm run render:preview
 ```
 
 ## License
