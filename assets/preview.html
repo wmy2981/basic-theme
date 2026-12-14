@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Basic Theme Preview</title>
+<style>
+  /* 思源内置图标（litheness），以 symbol 形式内联，保持与本体一致的线性图标风格 */
+  .ico {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .ico--fill {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 1024px;
+    height: 768px;
+    overflow: hidden;
+    background: #e9ebef;
+    color: #222;
+    font-family: BlinkMacSystemFont, Helvetica, "PingFang SC", "Luxi Sans", "DejaVu Sans", arial, "Microsoft Yahei", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 页头 ---------- */
+  .head {
+    height: 72px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #dfe2e8;
+    background: #f6f7f9;
+  }
+  .head-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(22, 34, 52, .18);
+    flex-shrink: 0;
+  }
+  .head-mark svg {
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+  .head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .head-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.2px;
+    color: #1f2329;
+  }
+  .head-title small {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #3575f0;
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .head-sub {
+    font-size: 12.5px;
+    color: #59616d;
+    line-height: 1.3;
+  }
+  .head-tags {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  .head-tag {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 7px 10px;
+    border-radius: 999px;
+    color: #374151;
+    background: #e6e9ee;
+    border: 1px solid #d8dce3;
+    white-space: nowrap;
+  }
+  .head-tag--primary {
+    color: #fff;
+    background: #3575f0;
+    border-color: #3575f0;
+  }
+
+  /* ---------- 对比列标题 ---------- */
+  .columns {
+    height: 34px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .col {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #59616d;
+  }
+  .col::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9aa0a6;
+  }
+  .col strong {
+    color: #222;
+  }
+  .col--classic {
+    color: #3575f0;
+  }
+  .col--classic strong {
+    color: #2156b5;
+  }
+  .col--classic::before {
+    background: #3575f0;
+  }
+
+  /* ---------- 对比网格 ---------- */
+  .grid {
+    flex: 1;
+    min-height: 0;
+    padding: 0 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* 四组配色：新版默认 / 经典思源 × 浅色 / 深色，取值均来自思源主题变量 */
+  .win {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--win-shadow);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+  }
+  .new.light {
+    --bg: #fff; --surface: #f5f6f8; --surface-lighter: #e0e4ea; --body: #eceef2; --sidebar: #f8f9fb;
+    --border: #e0e4ea; --text: #222; --on-surface: #59616d; --on-surface-light: #69717e; --toolbar: #606a78;
+    --primary: #3575f0; --button-bg: #306bdd; --button-shadow: 0 1px 3px rgba(22, 34, 52, .2);
+    --link: #2966c2; --ref: #7750c9; --tag: #586677; --mark: #fcd47e; --mark-text: #202124;
+    --code-bg: #f5f6f8; --code-border: transparent;
+    --list-hover: rgba(40, 55, 80, .06); --list-focus: rgba(53, 117, 240, .12);
+    --table-head: rgba(40, 55, 80, .055); --table-even: rgba(40, 55, 80, .055); --bq: #cdd5e0;
+    --focus: rgba(53, 117, 240, .54);
+    --switch-bg: #e4e8ee; --switch-border: #838e9c; --switch-thumb: #69717e; --checked-bg: #306bdd; --checked-thumb: #fff;
+    --win-shadow: 0 12px 36px rgba(22, 34, 52, .14), 0 2px 8px rgba(22, 34, 52, .06);
+  }
+  .classic.light {
+    --bg: #fff; --surface: #f6f6f6; --surface-lighter: #e0e0e0; --body: #ebecf0; --sidebar: #fff;
+    --border: #e0e0e0; --text: #222; --on-surface: #5f6368; --on-surface-light: rgba(95, 99, 104, .68); --toolbar: rgba(95, 99, 104, .68);
+    --primary: #3575f0; --button-bg: #3575f0; --button-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+    --link: #4285f4; --ref: #8957e5; --tag: rgba(0, 0, 0, .6); --mark: #fcd47e; --mark-text: #202124;
+    --code-bg: rgba(27, 31, 35, .05); --code-border: #e0e0e0;
+    --list-hover: rgba(0, 0, 0, .075); --list-focus: rgba(0, 0, 0, .075);
+    --table-head: transparent; --table-even: rgba(0, 0, 0, .04); --bq: #e0e0e0;
+    --focus: #3575f0;
+    --switch-bg: #e1e3e1; --switch-border: rgba(95, 99, 104, .68); --switch-thumb: rgba(95, 99, 104, .68); --checked-bg: #3575f0; --checked-thumb: #fff;
+    --win-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  }
+  .new.dark {
+    --bg: #1e1e1e; --surface: #2b2d30; --surface-lighter: rgba(230, 230, 230, .1); --body: #2b2e33; --sidebar: #232528;
+    --border: #42454a; --text: #dadada; --on-surface: #abb1ba; --on-surface-light: #b6bbc3; --toolbar: #b6bbc3;
+    --primary: #3575f0; --button-bg: #306bdd; --button-shadow: 0 1px 3px rgba(0, 0, 0, .32);
+    --link: #8ab4f8; --ref: #bd9afa; --tag: #adb7c5; --mark: #b29100; --mark-text: #dadada;
+    --code-bg: rgba(222, 231, 245, .1); --code-border: transparent;
+    --list-hover: rgba(222, 231, 245, .08); --list-focus: rgba(53, 117, 240, .24);
+    --table-head: rgba(225, 231, 242, .075); --table-even: rgba(225, 231, 242, .075); --bq: #505660;
+    --focus: rgba(120, 167, 255, .76);
+    --switch-bg: #41464e; --switch-border: #87909b; --switch-thumb: #b6bbc3; --checked-bg: #306bdd; --checked-thumb: #fff;
+    --win-shadow: 0 12px 36px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .2);
+  }
+  .classic.dark {
+    --bg: #1e1e1e; --surface: #2c2c2c; --surface-lighter: rgba(230, 230, 230, .1); --body: #2e3236; --sidebar: #1e1e1e;
+    --border: #484848; --text: #dadada; --on-surface: #9aa0a6; --on-surface-light: #bababa; --toolbar: #bababa;
+    --primary: #3575f0; --button-bg: #3575f0; --button-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(255 255 255 / .15);
+    --link: #4285f4; --ref: #b388ff; --tag: rgba(255, 255, 255, .55); --mark: #a67d24; --mark-text: #dadada;
+    --code-bg: rgba(240, 246, 252, .15); --code-border: #484848;
+    --list-hover: rgba(255, 255, 255, .1); --list-focus: rgba(255, 255, 255, .1);
+    --table-head: transparent; --table-even: rgba(255, 255, 255, .06); --bq: #484848;
+    --focus: #3575f0;
+    --switch-bg: #444746; --switch-border: #bababa; --switch-thumb: #bababa; --checked-bg: #a8c7fa; --checked-thumb: #3575f0;
+    --win-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+
+  /* ---------- 窗口：工具栏 ---------- */
+  .toolbar {
+    height: 28px;
+    flex-shrink: 0;
+    background: var(--body);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 4px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  .toolbar__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--toolbar);
+  }
+  .tool-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-btn--hover {
+    background: rgba(127, 127, 127, .18);
+  }
+  .tool-btn--sync {
+    color: var(--primary);
+  }
+
+  /* ---------- 窗口：页签栏 ---------- */
+  .tabbar {
+    height: 30px;
+    flex-shrink: 0;
+    background: var(--body);
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .tab {
+    height: 26px;
+    max-width: 180px;
+    padding: 0 8px 0 10px;
+    border-radius: 6px 6px 0 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .tab .ico {
+    color: var(--on-surface);
+  }
+  .tab__close {
+    margin-left: 4px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--on-surface);
+    width: 14px;
+    text-align: center;
+  }
+  .tabbar__actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--toolbar);
+    height: 26px;
+  }
+
+  /* ---------- 窗口：主体 ---------- */
+  .layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .dock {
+    width: 38px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 8px;
+    gap: 4px;
+    color: var(--on-surface);
+  }
+  .dock__item {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dock__item--active {
+    background: var(--list-focus);
+    color: var(--primary);
+  }
+  .dock__item--hover {
+    background: var(--list-hover);
+  }
+  .dock__spacer {
+    flex: 1;
+  }
+
+  .filetree {
+    width: 128px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ft-head {
+    height: 24px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .ft-head .ico {
+    color: var(--on-surface);
+  }
+  .ft-item {
+    height: 22px;
+    padding: 0 6px 0 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ft-item .ico {
+    color: var(--on-surface);
+  }
+  .ft-item--active {
+    background: var(--list-focus);
+    color: var(--primary);
+  }
+  .ft-item--active .ico {
+    color: var(--primary);
+  }
+
+  .protyle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .protyle-breadcrumb {
+    height: 24px;
+    flex-shrink: 0;
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: var(--on-surface);
+    opacity: .8;
+  }
+  .protyle-breadcrumb .ico {
+    width: 12px;
+    height: 12px;
+  }
+  .doc {
+    flex: 1;
+    min-height: 0;
+    padding: 6px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .doc-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+    letter-spacing: -.2px;
+  }
+  .p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .p strong {
+    font-weight: 700;
+  }
+  .mark {
+    background: var(--mark);
+    color: var(--mark-text);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+  .link {
+    color: var(--link);
+  }
+  .ref {
+    color: var(--ref);
+  }
+  .tag {
+    color: var(--tag);
+  }
+  .code {
+    font-family: "JetBrainsMono-Regular", Consolas, "Liberation Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-size: 10.5px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: var(--button-bg);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 26px;
+    box-shadow: var(--button-shadow);
+  }
+  .field {
+    flex: 1;
+    max-width: 160px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06);
+    padding: 0 8px;
+    font-size: 11.5px;
+    line-height: 24px;
+    color: var(--on-surface);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field--focus {
+    outline: 2px solid var(--focus);
+    outline-offset: -1px;
+    border-color: transparent;
+    color: var(--text);
+  }
+  .caret {
+    width: 1px;
+    height: 12px;
+    background: var(--primary);
+  }
+  .switch-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--on-surface);
+  }
+  .switch {
+    position: relative;
+    width: 26px;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--switch-bg);
+    border: 1px solid var(--switch-border);
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--switch-thumb);
+  }
+  .switch--on {
+    background: var(--checked-bg);
+    border-color: var(--checked-bg);
+  }
+  .switch--on::after {
+    left: auto;
+    right: 1px;
+    background: var(--checked-thumb);
+  }
+  .table {
+    border-collapse: collapse;
+    font-size: 11px;
+    color: var(--text);
+  }
+  .table th, .table td {
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .table th {
+    font-weight: 700;
+    background: var(--table-head);
+  }
+  .table tr:nth-child(even) td {
+    background: var(--table-even);
+  }
+  .table td em {
+    font-style: normal;
+    color: var(--primary);
+  }
+
+  /* ---------- 窗口：状态栏 ---------- */
+  .statusbar {
+    height: 20px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    background: var(--body);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 12px;
+    font-size: 10px;
+    color: var(--on-surface);
+  }
+  .statusbar__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+</style>
+</head>
+<body>
+  <!-- 思源内置图标（litheness 图标集，描边线性风格） -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="i-files" viewBox="40 -920 880 880"><path d="M300-172.31v-416q0-29.92 21.5-50.8Q343-660 372.92-660h414.77q29.92 0 51.12 21.19Q860-617.61 860-587.69v299.23L671.54-100H372.31q-29.92 0-51.12-21.19Q300-142.39 300-172.31ZM101-703.08Q95.39-733 112.66-757q17.26-24 47.19-29.61L569.23-859q29.92-5.61 53.92 11.66 24 17.26 29.62 47.19l9.23 52.46h-61.23L593-791.54q-.77-4.23-4.62-6.73-3.84-2.5-8.46-1.73l-409.53 72.77q-5.39.77-8.08 5-2.69 4.23-1.93 9.62l51.93 293.31v178.22q-14.85-7.84-25.39-21.5-10.53-13.65-13.53-31.11L101-703.08Zm259 115.39v415.38q0 5.39 3.46 8.85t8.85 3.46H640v-160h160v-267.69q0-5.39-3.46-8.85t-8.85-3.46H372.31q-5.39 0-8.85 3.46t-3.46 8.85ZM580-380Z"/></symbol>
+      <symbol id="i-outline" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M16 12H3"/><path d="M16 19H3"/><path d="M21 5h.01"/><path d="M21 12h.01"/><path d="M21 19h.01"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+      <symbol id="i-riff" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M6.5 6.8 10 10M17.5 6.8 14 10M6.5 17.2 10 14M17.5 17.2 14 14"/></symbol>
+      <symbol id="i-bazaar" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></symbol>
+      <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+      <symbol id="i-workspace" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831z"/><path d="M16 17h6"/><path d="M19 14v6"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m10 9-3 3 3 3"/><path d="m14 15 3-3-3-3"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol>
+      <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-dark" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="head">
+    <div class="head-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="m-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f9fb"/><stop offset="1" stop-color="#e3e6eb"/></linearGradient>
+          <linearGradient id="m-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f3237"/><stop offset="1" stop-color="#191b1e"/></linearGradient>
+        </defs>
+        <rect width="160" height="160" fill="url(#m-light)"/>
+        <path d="M160 0 L160 160 L0 160 Z" fill="url(#m-dark)"/>
+        <path d="M160 0 L0 160" stroke="#3575f0" stroke-width="3"/>
+        <rect x="24" y="20" width="62" height="76" rx="9" fill="#fff"/>
+        <rect x="35" y="33" width="30" height="7" rx="3.5" fill="#3575f0"/>
+        <rect x="35" y="49" width="40" height="5" rx="2.5" fill="#c9ccd2"/>
+        <rect x="35" y="60" width="14" height="5" rx="2.5" fill="#fcd47e"/>
+        <rect x="51" y="60" width="24" height="5" rx="2.5" fill="#c9ccd2"/>
+        <rect x="35" y="71" width="34" height="5" rx="2.5" fill="#c9ccd2"/>
+        <rect x="35" y="82" width="22" height="5" rx="2.5" fill="#8957e5"/>
+        <rect x="76" y="66" width="62" height="76" rx="9" fill="#1e1e1e" stroke="#3a3d42"/>
+        <rect x="87" y="79" width="30" height="7" rx="3.5" fill="#3575f0"/>
+        <rect x="87" y="95" width="40" height="5" rx="2.5" fill="#5a5d63"/>
+        <rect x="87" y="106" width="14" height="5" rx="2.5" fill="#a67d24"/>
+        <rect x="103" y="106" width="24" height="5" rx="2.5" fill="#5a5d63"/>
+        <rect x="87" y="117" width="34" height="5" rx="2.5" fill="#5a5d63"/>
+        <rect x="87" y="128" width="22" height="5" rx="2.5" fill="#b388ff"/>
+      </svg>
+    </div>
+    <div class="head-text">
+      <div class="head-title">经典思源<small>Basic Theme</small></div>
+      <div class="head-sub">将 #22056 视觉改版后的思源界面还原为经典外观 · 左：新版默认，右：本主题还原</div>
+    </div>
+    <div class="head-tags">
+      <span class="head-tag head-tag--primary">纯 CSS · 零脚本</span>
+      <span class="head-tag">浅色 &amp; 深色</span>
+      <span class="head-tag">全端支持</span>
+    </div>
+  </header>
+
+  <div class="columns">
+    <div class="col"><strong>新版默认</strong>思源 3.9.1+（#22056 之后）</div>
+    <div class="col col--classic"><strong>经典思源</strong>本主题还原的改版前外观</div>
+  </div>
+
+  <main class="grid">
+    <!-- 浅色 · 新版默认 -->
+    <section class="win new light">
+      <div class="toolbar">
+        <div class="dots"><span class="dot" style="background:#d23f31"></span><span class="dot" style="background:#f3a92f"></span><span class="dot" style="background:#65b84d"></span></div>
+        <div class="toolbar__right">
+          <span class="tool-btn tool-btn--sync"><svg class="ico"><use href="#i-cloud"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-workspace"/></svg></span>
+          <span class="tool-btn tool-btn--hover"><svg class="ico"><use href="#i-search"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-msg"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-more"/></svg></span>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="ico"><use href="#i-file"/></svg>思源笔记用户指南<span class="tab__close">×</span></div>
+        <div class="tabbar__actions"><svg class="ico"><use href="#i-add"/></svg><svg class="ico"><use href="#i-layout"/></svg><svg class="ico"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="layout">
+        <aside class="dock">
+          <span class="dock__item dock__item--active"><svg class="ico ico--fill"><use href="#i-files"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-outline"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bookmark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-tag"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-inbox"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-riff"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-graph"/></svg></span>
+          <span class="dock__spacer"></span>
+          <span class="dock__item dock__item--hover"><svg class="ico"><use href="#i-dark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bazaar"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-settings"/></svg></span>
+        </aside>
+        <aside class="filetree">
+          <div class="ft-head"><svg class="ico"><use href="#i-notebook"/></svg>思源笔记用户指南</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>开始使用</div>
+          <div class="ft-item ft-item--active"><svg class="ico"><use href="#i-file"/></svg>外观</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>快捷键</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>块引用</div>
+        </aside>
+        <div class="protyle">
+          <div class="protyle-breadcrumb"><svg class="ico"><use href="#i-workspace"/></svg>思源笔记用户指南 / 外观</div>
+          <div class="doc">
+            <div class="doc-title">经典思源</div>
+            <p class="p">将思源恢复到改版前的经典外观：<strong>粗体</strong>、<span class="mark">高亮</span>、<span class="link">链接</span>、<span class="ref">((块引用))</span>、<span class="tag">#标签#</span> 与 <span class="code">行内代码</span>，浅色与深色一并还原。</p>
+            <div class="controls">
+              <span class="btn">主要按钮</span>
+              <span class="field field--focus">设置关键词<span class="caret"></span></span>
+              <span class="switch-row"><span class="switch switch--on"></span>自动同步</span>
+            </div>
+            <table class="table">
+              <tr><th>组件</th><th>改版后</th><th>本主题</th></tr>
+              <tr><td>侧边栏</td><td>偏蓝灰底色</td><td><em>与正文同色</em></td></tr>
+              <tr><td>按钮</td><td>扁平轻阴影</td><td><em>经典立体阴影</em></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span class="mode"><svg class="ico"><use href="#i-light"/></svg>浅色</span>
+        <span>新版默认 · 思源 3.9.1+</span>
+        <span class="statusbar__right"><svg class="ico"><use href="#i-msg"/></svg><span>字数 96</span></span>
+      </div>
+    </section>
+
+    <!-- 浅色 · 经典思源 -->
+    <section class="win classic light">
+      <div class="toolbar">
+        <div class="dots"><span class="dot" style="background:#d23f31"></span><span class="dot" style="background:#f3a92f"></span><span class="dot" style="background:#65b84d"></span></div>
+        <div class="toolbar__right">
+          <span class="tool-btn tool-btn--sync"><svg class="ico"><use href="#i-cloud"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-workspace"/></svg></span>
+          <span class="tool-btn tool-btn--hover"><svg class="ico"><use href="#i-search"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-msg"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-more"/></svg></span>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="ico"><use href="#i-file"/></svg>思源笔记用户指南<span class="tab__close">×</span></div>
+        <div class="tabbar__actions"><svg class="ico"><use href="#i-add"/></svg><svg class="ico"><use href="#i-layout"/></svg><svg class="ico"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="layout">
+        <aside class="dock">
+          <span class="dock__item dock__item--active"><svg class="ico ico--fill"><use href="#i-files"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-outline"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bookmark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-tag"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-inbox"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-riff"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-graph"/></svg></span>
+          <span class="dock__spacer"></span>
+          <span class="dock__item dock__item--hover"><svg class="ico"><use href="#i-dark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bazaar"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-settings"/></svg></span>
+        </aside>
+        <aside class="filetree">
+          <div class="ft-head"><svg class="ico"><use href="#i-notebook"/></svg>思源笔记用户指南</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>开始使用</div>
+          <div class="ft-item ft-item--active"><svg class="ico"><use href="#i-file"/></svg>外观</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>快捷键</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>块引用</div>
+        </aside>
+        <div class="protyle">
+          <div class="protyle-breadcrumb"><svg class="ico"><use href="#i-workspace"/></svg>思源笔记用户指南 / 外观</div>
+          <div class="doc">
+            <div class="doc-title">经典思源</div>
+            <p class="p">将思源恢复到改版前的经典外观：<strong>粗体</strong>、<span class="mark">高亮</span>、<span class="link">链接</span>、<span class="ref">((块引用))</span>、<span class="tag">#标签#</span> 与 <span class="code">行内代码</span>，浅色与深色一并还原。</p>
+            <div class="controls">
+              <span class="btn">主要按钮</span>
+              <span class="field field--focus">设置关键词<span class="caret"></span></span>
+              <span class="switch-row"><span class="switch switch--on"></span>自动同步</span>
+            </div>
+            <table class="table">
+              <tr><th>组件</th><th>改版后</th><th>本主题</th></tr>
+              <tr><td>侧边栏</td><td>偏蓝灰底色</td><td><em>与正文同色</em></td></tr>
+              <tr><td>按钮</td><td>扁平轻阴影</td><td><em>经典立体阴影</em></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span class="mode"><svg class="ico"><use href="#i-light"/></svg>浅色</span>
+        <span>经典思源 · 本主题还原</span>
+        <span class="statusbar__right"><svg class="ico"><use href="#i-msg"/></svg><span>字数 96</span></span>
+      </div>
+    </section>
+
+    <!-- 深色 · 新版默认 -->
+    <section class="win new dark">
+      <div class="toolbar">
+        <div class="dots"><span class="dot" style="background:#d23f31"></span><span class="dot" style="background:#f3a92f"></span><span class="dot" style="background:#65b84d"></span></div>
+        <div class="toolbar__right">
+          <span class="tool-btn tool-btn--sync"><svg class="ico"><use href="#i-cloud"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-workspace"/></svg></span>
+          <span class="tool-btn tool-btn--hover"><svg class="ico"><use href="#i-search"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-msg"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-more"/></svg></span>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="ico"><use href="#i-file"/></svg>思源笔记用户指南<span class="tab__close">×</span></div>
+        <div class="tabbar__actions"><svg class="ico"><use href="#i-add"/></svg><svg class="ico"><use href="#i-layout"/></svg><svg class="ico"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="layout">
+        <aside class="dock">
+          <span class="dock__item dock__item--active"><svg class="ico ico--fill"><use href="#i-files"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-outline"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bookmark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-tag"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-inbox"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-riff"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-graph"/></svg></span>
+          <span class="dock__spacer"></span>
+          <span class="dock__item dock__item--hover"><svg class="ico"><use href="#i-light"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bazaar"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-settings"/></svg></span>
+        </aside>
+        <aside class="filetree">
+          <div class="ft-head"><svg class="ico"><use href="#i-notebook"/></svg>思源笔记用户指南</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>开始使用</div>
+          <div class="ft-item ft-item--active"><svg class="ico"><use href="#i-file"/></svg>外观</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>快捷键</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>块引用</div>
+        </aside>
+        <div class="protyle">
+          <div class="protyle-breadcrumb"><svg class="ico"><use href="#i-workspace"/></svg>思源笔记用户指南 / 外观</div>
+          <div class="doc">
+            <div class="doc-title">经典思源</div>
+            <p class="p">将思源恢复到改版前的经典外观：<strong>粗体</strong>、<span class="mark">高亮</span>、<span class="link">链接</span>、<span class="ref">((块引用))</span>、<span class="tag">#标签#</span> 与 <span class="code">行内代码</span>，浅色与深色一并还原。</p>
+            <div class="controls">
+              <span class="btn">主要按钮</span>
+              <span class="field field--focus">设置关键词<span class="caret"></span></span>
+              <span class="switch-row"><span class="switch switch--on"></span>自动同步</span>
+            </div>
+            <table class="table">
+              <tr><th>组件</th><th>改版后</th><th>本主题</th></tr>
+              <tr><td>侧边栏</td><td>偏蓝灰底色</td><td><em>与正文同色</em></td></tr>
+              <tr><td>按钮</td><td>扁平轻阴影</td><td><em>经典立体阴影</em></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span class="mode"><svg class="ico"><use href="#i-dark"/></svg>深色</span>
+        <span>新版默认 · 思源 3.9.1+</span>
+        <span class="statusbar__right"><svg class="ico"><use href="#i-msg"/></svg><span>字数 96</span></span>
+      </div>
+    </section>
+
+    <!-- 深色 · 经典思源 -->
+    <section class="win classic dark">
+      <div class="toolbar">
+        <div class="dots"><span class="dot" style="background:#d23f31"></span><span class="dot" style="background:#f3a92f"></span><span class="dot" style="background:#65b84d"></span></div>
+        <div class="toolbar__right">
+          <span class="tool-btn tool-btn--sync"><svg class="ico"><use href="#i-cloud"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-workspace"/></svg></span>
+          <span class="tool-btn tool-btn--hover"><svg class="ico"><use href="#i-search"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-msg"/></svg></span>
+          <span class="tool-btn"><svg class="ico"><use href="#i-more"/></svg></span>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="ico"><use href="#i-file"/></svg>思源笔记用户指南<span class="tab__close">×</span></div>
+        <div class="tabbar__actions"><svg class="ico"><use href="#i-add"/></svg><svg class="ico"><use href="#i-layout"/></svg><svg class="ico"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="layout">
+        <aside class="dock">
+          <span class="dock__item dock__item--active"><svg class="ico ico--fill"><use href="#i-files"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-outline"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bookmark"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-tag"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-inbox"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-riff"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-graph"/></svg></span>
+          <span class="dock__spacer"></span>
+          <span class="dock__item dock__item--hover"><svg class="ico"><use href="#i-light"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-bazaar"/></svg></span>
+          <span class="dock__item"><svg class="ico"><use href="#i-settings"/></svg></span>
+        </aside>
+        <aside class="filetree">
+          <div class="ft-head"><svg class="ico"><use href="#i-notebook"/></svg>思源笔记用户指南</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>开始使用</div>
+          <div class="ft-item ft-item--active"><svg class="ico"><use href="#i-file"/></svg>外观</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>快捷键</div>
+          <div class="ft-item"><svg class="ico"><use href="#i-file"/></svg>块引用</div>
+        </aside>
+        <div class="protyle">
+          <div class="protyle-breadcrumb"><svg class="ico"><use href="#i-workspace"/></svg>思源笔记用户指南 / 外观</div>
+          <div class="doc">
+            <div class="doc-title">经典思源</div>
+            <p class="p">将思源恢复到改版前的经典外观：<strong>粗体</strong>、<span class="mark">高亮</span>、<span class="link">链接</span>、<span class="ref">((块引用))</span>、<span class="tag">#标签#</span> 与 <span class="code">行内代码</span>，浅色与深色一并还原。</p>
+            <div class="controls">
+              <span class="btn">主要按钮</span>
+              <span class="field field--focus">设置关键词<span class="caret"></span></span>
+              <span class="switch-row"><span class="switch switch--on"></span>自动同步</span>
+            </div>
+            <table class="table">
+              <tr><th>组件</th><th>改版后</th><th>本主题</th></tr>
+              <tr><td>侧边栏</td><td>偏蓝灰底色</td><td><em>与正文同色</em></td></tr>
+              <tr><td>按钮</td><td>扁平轻阴影</td><td><em>经典立体阴影</em></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span class="mode"><svg class="ico"><use href="#i-dark"/></svg>深色</span>
+        <span>经典思源 · 本主题还原</span>
+        <span class="statusbar__right"><svg class="ico"><use href="#i-msg"/></svg><span>字数 96</span></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
