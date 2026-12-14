@@ -1,0 +1,46 @@
+{
+  "name": "basic-theme",
+  "author": "wmy2981",
+  "url": "https://github.com/wmy2981/basic-theme",
+  "version": "1.0.0",
+  "minAppVersion": "3.9.1-alpha.6",
+  "displayName": {
+    "default": "Basic Theme",
+    "zh-CN": "经典思源"
+  },
+  "description": {
+    "default": "A pure CSS theme that restores SiYuan's classic built-in Daylight and Midnight appearance from before issue #22056.",
+    "zh-CN": "纯样式主题，将思源笔记的浅色与深色内置主题配色及界面样式完整还原至 #22056 视觉改版之前的经典外观。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "icon": "icon.png",
+  "preview": "preview.png",
+  "funding": {
+    "custom": [
+      "https://afdian.com/a/wmy2981"
+    ]
+  },
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "frontends": [
+    "all"
+  ],
+  "keywords": [
+    "classic",
+    "basic",
+    "daylight",
+    "midnight",
+    "retro",
+    "css",
+    "经典思源",
+    "经典",
+    "纯样式",
+    "浅色",
+    "深色"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "basic-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic Theme (经典思源) - Pure CSS SiYuan theme restoring pre-#22056 built-in styles",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "render:icon": "node scripts/render-icon.mjs",
+    "render:preview": "node scripts/render-preview.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0",
+    "sharp": "^0.34.0"
+  },
+  "license": "MIT"
+}

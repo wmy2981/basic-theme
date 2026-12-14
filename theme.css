@@ -1,0 +1,1055 @@
+/* ==========================================================================
+ * 经典思源 / Basic Theme
+ * Pure CSS theme restoring SiYuan's built-in Daylight & Midnight appearance
+ * to the state immediately prior to siyuan-note/siyuan#22056
+ * (parent commit: bfdc2d25a40b33e27c34f337c18bf6ec8080b44f).
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. Classic Daylight (Light Mode) Tokens
+ * ========================================================================== */
+html[data-theme-mode="light"] {
+    /* 主色 */
+    --b3-theme-primary: #3575f0;
+    --b3-theme-primary-light: rgba(53, 117, 240, .54);
+    --b3-theme-primary-lighter: rgba(53, 117, 240, .38);
+    --b3-theme-primary-lightest: rgba(53, 117, 240, .12);
+    --b3-theme-secondary: #ff9200;
+    --b3-theme-background: #fff;
+    --b3-theme-background-light: #dfe0e1;
+    --b3-theme-surface: #f6f6f6;
+    --b3-theme-surface-light: rgba(243, 243, 243, .86);
+    --b3-theme-surface-lighter: #e0e0e0;
+    --b3-theme-error: #d23f31;
+    --b3-theme-success: #65b84d;
+
+    /* 文字颜色 */
+    --b3-theme-on-primary: #fff;
+    --b3-theme-on-secondary: #fff;
+    --b3-theme-on-background: #222;
+    --b3-theme-on-surface: #5f6368;
+    --b3-theme-on-surface-light: rgba(95, 99, 104, .68);
+    --b3-theme-on-surface-lighter: #C8CCD6;
+    --b3-theme-on-error: #fff;
+
+    /* 还原 #22056 新增文字/焦点/层级变量至改动前语义 */
+    --b3-theme-primary-text: var(--b3-theme-primary);
+    --b3-theme-error-text: var(--b3-theme-error);
+    --b3-focus-color: var(--b3-theme-primary);
+    --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
+
+    /* 背景 */
+    --b3-body-background: #EBECF0;
+    --b3-sidebar-background: var(--b3-theme-background);
+
+    /* 顶部工具栏 */
+    --b3-toolbar-color: var(--b3-theme-on-surface-light);
+    --b3-toolbar-emphasis: var(--b3-toolbar-color);
+    --b3-toolbar-hover: rgba(255, 255, 255, .68);
+
+    /* 设置 */
+    --b3-config-divider: var(--b3-border-color);
+    --b3-config-description: var(--b3-theme-on-surface);
+
+    /* 线条 */
+    --b3-border-color: var(--b3-theme-surface-lighter);
+    --b3-field-hover-border-color: var(--b3-border-color);
+
+    /* 列表 */
+    --b3-list-hover: rgba(0, 0, 0, .075);
+    --b3-list-icon-hover: rgba(33, 34, 36, .1);
+    --b3-list-focus: var(--b3-list-hover);
+    --b3-search-mark-background: var(--b3-protyle-inline-mark-background);
+
+    /* 菜单 */
+    --b3-menu-background: var(--b3-theme-background);
+    --b3-menu-icon-color: rgba(0, 0, 0, .6);
+
+    /* 提示与通知 */
+    --b3-tooltips-background: #312f35;
+    --b3-tooltips-color: var(--b3-theme-background-light);
+    --b3-tooltips-second-color: #7d7c7a;
+    --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+    --b3-snackbar-background: var(--b3-tooltips-background);
+    --b3-snackbar-color: var(--b3-theme-on-primary);
+    --b3-snackbar-error: var(--b3-theme-on-primary);
+
+    /* 为空提示 */
+    --b3-empty-color: var(--b3-theme-on-surface-light);
+
+    /* 遮罩 */
+    --b3-mask-background: rgba(220, 220, 220, .4);
+
+    /* switch */
+    --b3-switch-background: #e1e3e1;
+    --b3-switch-border: var(--b3-theme-on-surface-light);
+    --b3-switch-thumb: var(--b3-switch-border);
+    --b3-switch-thumb-shadow: none;
+    --b3-switch-hover: rgba(31, 31, 31, .06);
+    --b3-switch-checked: #fff;
+    --b3-switch-checked-background: var(--b3-theme-primary);
+    --b3-switch-checked-hover: #d3e3fd;
+    --b3-switch-checked-hover2: rgba(31, 31, 31, .06);
+
+    /* 按钮与阴影 */
+    --b3-button-background: var(--b3-theme-primary);
+    --b3-button-white-color: var(--b3-theme-primary);
+    --b3-button-outline-color: var(--b3-theme-primary);
+    --b3-button-outline-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px var(--b3-theme-primary);
+    --b3-button-hover: var(--b3-theme-primary-lightest);
+    --b3-button-active: var(--b3-theme-primary-lighter);
+    --b3-dock-shadow-color: rgba(0, 0, 0, .2);
+    --b3-point-shadow: 0 0 1px 0 rgba(0, 0, 0, .1), 0 0 2px 0 rgba(0, 0, 0, .2);
+    --b3-dialog-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    --b3-menu-shadow: var(--b3-dialog-shadow);
+    --b3-button-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+    --b3-button-active-shadow: 0 2px 3px 1px rgb(0 0 0 / .3), 0 2px 4px 2px rgb(0 0 0 / .15);
+
+    /* 代码片段背景 */
+    --b3-protyle-code-background: rgba(27, 31, 35, .05);
+
+    /* 所见即所得行内元素颜色 */
+    --b3-protyle-inline-link-color: #4285f4;
+    --b3-protyle-inline-mark-background: rgb(252, 212, 126);
+    --b3-protyle-inline-mark-color: #202124;
+    --b3-protyle-inline-tag-color: rgba(0, 0, 0, .6);
+    --b3-protyle-inline-blockref-color: #8957e5;
+    --b3-protyle-inline-fileref-color: #21862e;
+
+    /* 表格 */
+    --b3-table-even-background: rgba(0, 0, 0, .04);
+
+    /* 数据库 */
+    --b3-av-grid-line: var(--b3-theme-surface-lighter);
+    --b3-av-gallery-shadow: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, var(--b3-border-color) 0px 0px 0px 1px;
+    --b3-av-calendar-weekend-background: var(--b3-theme-surface);
+    --b3-av-chart-colors: initial;
+
+    /* 嵌入块与引述块 */
+    --b3-embed-background: transparent;
+    --b3-embed-border-color: var(--b3-theme-on-surface-light);
+    --b3-bq-background: transparent;
+    --b3-bq-border-color: var(--b3-theme-surface-lighter);
+}
+
+html[data-theme-mode="light"] .b3-typography .code-block,
+html[data-theme-mode="light"] .protyle-wysiwyg .code-block,
+html[data-theme-mode="light"] .mindmap-view__content .code-block {
+    background-color: rgba(27, 31, 35, .05);
+}
+
+/* ==========================================================================
+ * 2. Classic Midnight (Dark Mode) Tokens
+ * ========================================================================== */
+html[data-theme-mode="dark"] {
+    /* 主色 */
+    --b3-theme-primary: #3575f0;
+    --b3-theme-primary-light: rgba(53, 117, 240, .72);
+    --b3-theme-primary-lighter: rgba(53, 117, 240, .48);
+    --b3-theme-primary-lightest: rgba(53, 117, 240, .24);
+    --b3-theme-secondary: #f3a92f;
+    --b3-theme-background: #1e1e1e;
+    --b3-theme-background-light: rgba(255, 255, 255, .1);
+    --b3-theme-surface: #2c2c2c;
+    --b3-theme-surface-light: rgba(41, 42, 45, .86);
+    --b3-theme-surface-lighter: rgba(230, 230, 230, .1);
+    --b3-theme-error: #d23f31;
+    --b3-theme-success: #65b84d;
+
+    /* 文字颜色 */
+    --b3-theme-on-primary: #fff;
+    --b3-theme-on-secondary: #fff;
+    --b3-theme-on-background: #dadada;
+    --b3-theme-on-surface: #9aa0a6;
+    --b3-theme-on-surface-light: #bababa;
+    --b3-theme-on-surface-lighter: #545454;
+    --b3-theme-on-error: #fff;
+
+    /* 还原 #22056 新增文字/焦点/层级变量至改动前语义 */
+    --b3-theme-primary-text: var(--b3-theme-primary);
+    --b3-theme-error-text: var(--b3-theme-error);
+    --b3-focus-color: var(--b3-theme-primary);
+    --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
+
+    /* 背景 */
+    --b3-body-background: #2e3236;
+    --b3-sidebar-background: var(--b3-theme-background);
+
+    /* 顶部工具栏 */
+    --b3-toolbar-color: var(--b3-theme-on-surface-light);
+    --b3-toolbar-emphasis: var(--b3-toolbar-color);
+    --b3-toolbar-hover: rgba(255, 255, 255, .08);
+
+    /* 设置 */
+    --b3-config-divider: var(--b3-border-color);
+    --b3-config-description: var(--b3-theme-on-surface);
+
+    /* 线条 */
+    --b3-border-color: #484848;
+    --b3-field-hover-border-color: var(--b3-border-color);
+
+    /* 列表 */
+    --b3-list-hover: rgba(255, 255, 255, .10);
+    --b3-list-icon-hover: rgba(201, 209, 217, .1);
+    --b3-list-focus: var(--b3-list-hover);
+    --b3-search-mark-background: var(--b3-protyle-inline-mark-background);
+
+    /* 菜单 */
+    --b3-menu-background: var(--b3-theme-background);
+    --b3-menu-icon-color: rgba(255, 255, 255, .7);
+
+    /* 提示与通知 */
+    --b3-tooltips-background: #030303;
+    --b3-tooltips-color: var(--b3-theme-on-surface-light);
+    --b3-tooltips-second-color: #7d7c7a;
+    --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    --b3-snackbar-background: var(--b3-tooltips-background);
+    --b3-snackbar-color: var(--b3-theme-on-primary);
+    --b3-snackbar-error: var(--b3-theme-on-primary);
+
+    /* 为空提示 */
+    --b3-empty-color: var(--b3-theme-on-surface-light);
+
+    /* 字体颜色 */
+    --b3-font-color6: var(--b3-theme-primary);
+
+    /* 下拉菜单 */
+    --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(154, 160, 166, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-menu-background);
+
+    /* switch */
+    --b3-switch-background: #444746;
+    --b3-switch-border: var(--b3-theme-on-surface-light);
+    --b3-switch-thumb: var(--b3-switch-border);
+    --b3-switch-thumb-shadow: none;
+    --b3-switch-hover: rgba(253, 252, 251, .10);
+    --b3-switch-checked: var(--b3-theme-primary);
+    --b3-switch-checked-background: #a8c7fa;
+    --b3-switch-checked-hover: var(--b3-theme-primary);
+    --b3-switch-checked-hover2: rgba(253, 252, 251, .10);
+
+    /* 按钮与阴影 */
+    --b3-button-background: var(--b3-theme-primary);
+    --b3-button-white-color: var(--b3-theme-primary);
+    --b3-button-outline-color: var(--b3-theme-primary);
+    --b3-button-outline-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px var(--b3-theme-primary);
+    --b3-button-hover: var(--b3-theme-primary-lightest);
+    --b3-button-active: var(--b3-theme-primary-lighter);
+    --b3-dock-shadow-color: #010409;
+    --b3-point-shadow: inset 0 .5px .5px .5px rgba(255, 255, 255, .12), 0 3px 8px rgba(0, 0, 0, .3), 0 0 0 0 transparent;
+    --b3-dialog-shadow: 0 8px 24px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .12);
+    --b3-menu-shadow: var(--b3-dialog-shadow);
+    --b3-button-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(255 255 255 / .15);
+    --b3-button-active-shadow: 0 2px 3px 1px rgb(0 0 0 / .3), 0 2px 4px 2px rgb(255 255 255 / .15);
+
+    /* 代码片段背景 */
+    --b3-protyle-code-background: rgba(240, 246, 252, .15);
+
+    /* 所见即所得行内元素颜色 */
+    --b3-protyle-inline-tag-color: rgba(255, 255, 255, .55);
+    --b3-protyle-inline-blockref-color: #b388ff;
+
+    /* callout */
+    --b3-callout-note: var(--b3-theme-primary);
+
+    /* 表格 */
+    --b3-table-even-background: rgba(255, 255, 255, .06);
+
+    /* 数据库 */
+    --b3-av-grid-line: var(--b3-theme-surface-lighter);
+    --b3-av-gallery-shadow: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, var(--b3-border-color) 0px 0px 0px 1px;
+    --b3-av-calendar-weekend-background: var(--b3-theme-surface);
+    --b3-av-chart-colors: initial;
+
+    /* 嵌入块与引述块 */
+    --b3-embed-background: transparent;
+    --b3-embed-border-color: var(--b3-theme-on-surface-light);
+    --b3-bq-background: transparent;
+    --b3-bq-border-color: var(--b3-theme-surface-lighter);
+}
+
+/* ==========================================================================
+ * 3. Reset & Focus Rollback (_reset.scss)
+ * ========================================================================== */
+:where(:focus-visible) {
+    outline: revert;
+}
+
+a {
+    outline: 0;
+}
+
+button {
+    outline: none;
+}
+
+/* ==========================================================================
+ * 4. Buttons Rollback (_button.scss)
+ * ========================================================================== */
+.b3-button {
+    transition: box-shadow 280ms ease;
+}
+
+.b3-button:active {
+    transition-duration: 280ms;
+}
+
+.b3-button--outline {
+    box-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
+}
+
+.b3-button--outline:where(:not(:disabled, [aria-disabled="true"])):hover,
+.b3-button--outline:where(:not(:disabled, [aria-disabled="true"])):focus-visible,
+.b3-button--outline:where(:not(:disabled, [aria-disabled="true"])):active {
+    box-shadow: inset 0 0 0 1px var(--b3-theme-primary);
+}
+
+.b3-button--remove {
+    box-shadow: inset 0 0 0 .6px var(--b3-theme-error);
+}
+
+.b3-button--remove:where(:not(:disabled, [aria-disabled="true"])):hover,
+.b3-button--remove:where(:not(:disabled, [aria-disabled="true"])):focus-visible,
+.b3-button--remove:where(:not(:disabled, [aria-disabled="true"])):active {
+    box-shadow: inset 0 0 0 1px var(--b3-theme-error);
+}
+
+/* ==========================================================================
+ * 5. Select, Text Field & Form Controls Rollback
+ *    (_select.scss, _text-field.scss, _form.scss)
+ * ========================================================================== */
+.b3-select {
+    transition: box-shadow 120ms 0ms cubic-bezier(0, 0, .2, 1), background-color .2s cubic-bezier(0, 0, .2, 1) 0ms;
+}
+
+.b3-select:where(:not(.b3-select--noborder, :disabled, [aria-disabled="true"])):hover {
+    box-shadow: inset 0 0 0 1px var(--b3-border-color), 0 0 0 .6px var(--b3-border-color);
+    background-color: var(--b3-theme-surface);
+}
+
+.b3-select:where(:not(.b3-select--noborder)):focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
+}
+
+.b3-select--noborder:hover,
+.b3-select--noborder:focus {
+    box-shadow: none;
+}
+
+.b3-select--noborder:focus-visible {
+    outline: none;
+}
+
+.b3-text-field {
+    transition: box-shadow 120ms 0ms cubic-bezier(0, 0, .2, 1), outline-color 120ms 0ms cubic-bezier(0, 0, .2, 1);
+}
+
+.b3-text-field:not(.b3-text-field--text, :disabled, [aria-disabled="true"]):hover {
+    outline-color: var(--b3-border-color);
+    box-shadow: 0 0 0 .6px var(--b3-border-color);
+}
+
+.b3-text-field:not(.b3-text-field--text):focus,
+.b3-text-field:not(.b3-text-field--text):focus-within {
+    outline-color: var(--b3-theme-primary-light);
+    box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
+}
+
+.b3-form__icon {
+    transition: box-shadow 120ms 0ms cubic-bezier(0, 0, .2, 1);
+}
+
+.b3-form__icon:hover {
+    box-shadow: inset 0 0 0 1px var(--b3-border-color), 0 0 0 .6px var(--b3-border-color);
+}
+
+.b3-form__icon:focus-within {
+    box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
+}
+
+/* ==========================================================================
+ * 6. Switch & Slider Rollback (_switch.scss, _slider.scss)
+ * ========================================================================== */
+.b3-switch {
+    transition: none;
+}
+
+.b3-switch:focus-visible {
+    outline: none;
+}
+
+.b3-switch::before {
+    z-index: 2;
+    left: 7px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: var(--b3-switch-hover);
+    display: none;
+    opacity: 1;
+    transition: background-color 80ms linear;
+}
+
+.b3-switch::after {
+    z-index: 1;
+    display: block;
+    left: 7px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, -50%);
+    background-color: var(--b3-switch-border);
+    box-shadow: none;
+    transition: left 80ms linear, background-color 80ms linear, width 80ms linear, height 80ms linear;
+}
+
+.b3-switch:active:not(:disabled, [aria-disabled="true"])::after {
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+}
+
+.b3-switch:checked::before {
+    left: 17px;
+    transform: translate(-50%, -50%);
+}
+
+.b3-switch:checked::after {
+    left: 17px;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    background-color: var(--b3-switch-checked);
+    box-shadow: none;
+}
+
+.b3-switch:checked:active:not(:disabled, [aria-disabled="true"])::after {
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+}
+
+label:hover .b3-switch:not(:disabled, [aria-disabled="true"])::before,
+.b3-switch:hover:not(:disabled, [aria-disabled="true"])::before {
+    display: inline-block;
+    opacity: 1;
+}
+
+label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::before,
+.b3-switch:checked:hover:not(:disabled, [aria-disabled="true"])::before {
+    background-color: var(--b3-switch-checked-hover2);
+}
+
+label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
+.b3-switch:checked:hover:not(:disabled, [aria-disabled="true"])::after {
+    background-color: var(--b3-switch-checked-hover);
+}
+
+.b3-slider:focus-visible {
+    outline: none;
+}
+
+.b3-slider::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 0;
+    background-color: var(--b3-theme-primary-lighter);
+}
+
+.b3-slider::-moz-range-track {
+    height: 2px;
+    border-radius: 0;
+    background-color: var(--b3-theme-primary-lighter);
+}
+
+.b3-slider::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--b3-border-radius-b);
+    margin-top: -4px;
+    background-color: var(--b3-theme-primary);
+    box-shadow: var(--b3-point-shadow);
+    transition: transform 100ms ease-out;
+}
+
+.b3-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--b3-border-radius-b);
+    margin-top: -4px;
+    background-color: var(--b3-theme-primary);
+    box-shadow: var(--b3-point-shadow);
+    transition: transform 100ms ease-out;
+}
+
+.b3-slider:focus,
+.b3-slider:hover {
+    outline: none;
+}
+
+.b3-slider:enabled:hover::-webkit-slider-thumb,
+.b3-slider:enabled:focus::-webkit-slider-thumb,
+.b3-slider:enabled:active::-webkit-slider-thumb,
+.b3-slider:focus-visible::-webkit-slider-thumb {
+    transform: scale(1.5);
+    box-shadow: var(--b3-point-shadow);
+}
+
+.b3-slider:enabled:hover::-moz-range-thumb,
+.b3-slider:enabled:focus::-moz-range-thumb,
+.b3-slider:enabled:active::-moz-range-thumb,
+.b3-slider:focus-visible::-moz-range-thumb {
+    transform: scale(1.5);
+    box-shadow: var(--b3-point-shadow);
+}
+
+/* ==========================================================================
+ * 7. Layout, Sidebars, Tabs, Dock, File Tree, Topbar & Status Bar
+ *    (_layout.scss, _list.scss, _main.scss)
+ * ========================================================================== */
+.config__side {
+    background-color: transparent;
+}
+
+.layout__empty > .b3-list {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+.layout__empty .b3-list-item {
+    font-size: 17px;
+    min-height: auto;
+    gap: 0;
+    margin-top: 8px !important;
+}
+
+.layout__empty .b3-list-item__graphic {
+    margin-right: 8px;
+    height: 18px;
+    width: 18px;
+}
+
+.layout__empty .b3-list-item__meta {
+    margin-left: 0;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.layout__empty .b3-list-item > span {
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.layout-tab-bar .item--pin:not(.item--focus):not(:hover) {
+    background-color: transparent;
+}
+
+.layout-tab-bar .item--focus {
+    color: inherit;
+    box-shadow: 0 0 0 1px var(--b3-border-color) inset;
+}
+
+.layout-tab-bar .item__text {
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0) 0, #000 12px);
+}
+
+.dock__item--active {
+    color: inherit;
+    background-color: var(--b3-toolbar-hover);
+}
+
+.file-tree__row {
+    --file-tree-indent: 16px;
+    --file-tree-offset: calc(var(--file-tree-depth) * var(--file-tree-indent));
+}
+
+@container file-tree (min-width: 0px) {
+    .file-tree__row {
+        --file-tree-indent: 16px;
+        --file-tree-offset: calc(var(--file-tree-depth) * var(--file-tree-indent));
+    }
+
+    .file-tree__row.b3-list-item--hide-action:not(:hover) > .b3-list-item__action {
+        display: none;
+        visibility: visible;
+    }
+}
+
+.b3-list-item:focus-visible,
+.b3-menu__item:focus-visible {
+    outline: none;
+}
+
+.toolbar__item--primary {
+    color: var(--b3-toolbar-color);
+}
+
+.toolbar__item--active:where(:not([data-topbar-entry="barSync"])) {
+    color: var(--b3-toolbar-color);
+    background-color: var(--b3-toolbar-hover);
+}
+
+.toolbar__item:focus-visible {
+    outline: none;
+}
+
+.status__counter {
+    flex-shrink: 0;
+    min-width: auto;
+    overflow: visible;
+    color: inherit;
+    font-variant-numeric: normal;
+}
+
+.status__counter > .fn__space {
+    width: 8px;
+}
+
+.status__backgroundtask {
+    font-variant-numeric: normal;
+}
+
+/* ==========================================================================
+ * 8. Settings & Search Rollback (_config.scss, _search.scss)
+ * ========================================================================== */
+.config-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.config-name {
+    font-weight: normal;
+}
+
+.config-item__main + .b3-switch {
+    margin-inline-start: 0;
+}
+
+.search__list:focus-visible {
+    box-shadow: none;
+}
+
+.search__list:focus-visible .b3-list-item--focus:not(.b3-list-item--split),
+.search__list:focus-visible .b3-list-item--split.b3-list-item--focus > .b3-list-item__summary {
+    outline: none;
+}
+
+.search__tip {
+    color: var(--b3-theme-on-surface-light);
+    padding: 2px 8px;
+    gap: 0;
+    line-height: 22px;
+}
+
+.search__tip > span {
+    gap: 0;
+}
+
+.search__tip kbd {
+    padding: 1px 3px;
+    color: inherit;
+    background-color: var(--b3-theme-surface);
+    border: solid 1px var(--b3-theme-surface-lighter);
+    border-radius: var(--b3-border-radius);
+    box-shadow: inset 0 -1px 0 var(--b3-theme-surface-lighter);
+    margin: 2px 4px 2px 16px;
+    line-height: 14px;
+}
+
+.search__tip > span:first-child kbd:first-child,
+.search__tip kbd:first-child {
+    margin-left: 0;
+}
+
+/* ==========================================================================
+ * 9. Popovers, Snackbars & Tooltips Rollback
+ *    (_block.scss, _snackbar.scss, _tooltips.scss)
+ * ========================================================================== */
+@media (pointer: fine) {
+    .block__popover > .block__icons,
+    .block__popover .protyle-breadcrumb {
+        --b3-ui-panel-height: 42px;
+    }
+}
+
+.block__popover .protyle-breadcrumb__text {
+    max-width: none;
+}
+
+.block__popover .protyle-title__input {
+    font-size: 2em;
+    line-height: normal;
+}
+
+.b3-snackbar:not(:first-child) {
+    margin-top: 16px;
+}
+
+.b3-snackbar--error .b3-snackbar__content {
+    padding-left: 28px;
+}
+
+.b3-snackbar__content {
+    padding: 8px;
+    color: var(--b3-theme-on-primary);
+    background-color: var(--b3-tooltips-background);
+}
+
+.b3-snackbar__content--close {
+    padding-right: 34px;
+}
+
+.b3-snackbar__close {
+    height: 18px;
+    width: 18px;
+    right: 8px;
+    top: 9px;
+    border-radius: 0;
+}
+
+.b3-snackbar__close:hover,
+.b3-snackbar__close:focus-visible {
+    background-color: transparent;
+    outline: none;
+    opacity: 1;
+}
+
+.tooltip {
+    padding: 4px 8px;
+    line-height: 17px;
+    max-width: 320px;
+    box-shadow: none;
+}
+
+.tooltip small {
+    font-size: smaller;
+    font-variant-numeric: normal;
+}
+
+.b3-tooltips::after {
+    padding: 4px 8px;
+    line-height: 17px;
+}
+
+/* ==========================================================================
+ * 10. Editor, Typography, Inline Marks, Protyle & Mindmap Rollback
+ *     (_typography.scss, _function.scss, _inline.scss, _protyle.scss,
+ *      _toolbar.scss, _content.scss, _mindmap-view.scss)
+ * ========================================================================== */
+.fn__code {
+    padding: .2em .4em;
+    font-size: 85%;
+}
+
+.fn__kbd,
+.b3-typography kbd,
+.b3-typography span[data-type~="kbd"],
+.protyle-wysiwyg kbd,
+.protyle-wysiwyg span[data-type~="kbd"],
+.mindmap-view__content kbd,
+.mindmap-view__content span[data-type~="kbd"] {
+    padding: 2px 4px;
+    font: 75% var(--b3-font-family-kbd);
+    line-height: 1;
+    box-shadow: inset 0 -1px 0 var(--b3-theme-surface-lighter);
+}
+
+.fn__progress {
+    background-color: #fff;
+    margin: 0 8px 0 4px;
+}
+
+.fn__progress > span {
+    animation-duration: 450ms;
+}
+
+.b3-typography .code-block:not(pre) .protyle-icon,
+.protyle-wysiwyg .code-block:not(pre) .protyle-icon,
+.mindmap-view__content .code-block:not(pre) .protyle-icon {
+    background-color: var(--b3-theme-background-light);
+    color: var(--b3-theme-on-surface);
+}
+
+.b3-typography span[data-type~="tag"]:not(:hover),
+.b3-typography span[data-type~="a"]:not(:hover),
+.protyle-wysiwyg span[data-type~="tag"]:not(:hover),
+.protyle-wysiwyg span[data-type~="a"]:not(:hover),
+.mindmap-view__content span[data-type~="tag"]:not(:hover),
+.mindmap-view__content span[data-type~="a"]:not(:hover) {
+    border-bottom-color: currentColor;
+}
+
+.b3-typography span[data-type~="block-ref"],
+.b3-typography span[data-type~="file-annotation-ref"],
+.protyle-wysiwyg span[data-type~="block-ref"],
+.protyle-wysiwyg span[data-type~="file-annotation-ref"],
+.mindmap-view__content span[data-type~="block-ref"],
+.mindmap-view__content span[data-type~="file-annotation-ref"] {
+    background-image: repeating-linear-gradient(to right, var(--protyle-ref-line-color) 0 6px, transparent 6px 9px);
+}
+
+.protyle-breadcrumb__item svg {
+    color: var(--b3-theme-on-surface);
+}
+
+.protyle-breadcrumb__item svg:hover {
+    color: var(--b3-theme-on-background);
+}
+
+.protyle-breadcrumb__item--active {
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-list-hover);
+}
+
+.protyle-background .b3-chips__doctag,
+.protyle-background__ia > .protyle-background__action {
+    display: flex;
+    vertical-align: baseline;
+}
+
+.protyle-title > .protyle-attr {
+    top: auto;
+    max-width: none;
+    font-variant-numeric: normal;
+}
+
+.protyle-title > .protyle-attr > div:not(.protyle-attr--refcount) {
+    overflow: visible;
+    text-overflow: clip;
+    border-radius: 0;
+}
+
+.protyle-title > .protyle-attr > div:not(.protyle-attr--refcount):hover {
+    background-color: transparent;
+}
+
+.protyle-toolbar {
+    width: auto;
+    max-width: none;
+    flex-wrap: nowrap;
+}
+
+.protyle-preview__action {
+    display: block;
+    text-align: center;
+    padding: 10px;
+}
+
+.protyle-preview__action button {
+    margin: 0 10px;
+}
+
+.protyle-preview__action button.protyle-preview__action--current {
+    color: var(--b3-theme-primary);
+    background-color: var(--b3-theme-surface);
+}
+
+.protyle-preview__action button:focus {
+    outline: none;
+}
+
+.mindmap-view__relation--selected {
+    box-shadow: none;
+}
+
+/* ==========================================================================
+ * 11. Database Views Rollback (_av.scss, _av-calendar.scss)
+ * ========================================================================== */
+.av__chart table {
+    font-size: inherit;
+}
+
+.av__chart th {
+    background-color: transparent;
+}
+
+.av__chart-settings {
+    gap: 4px clamp(4px, 1.75%, 12px);
+}
+
+.av__chart-field {
+    gap: 2px 5px;
+    font-size: inherit;
+}
+
+.av__chart-caption {
+    color: inherit;
+}
+
+.av[data-av-type="list"] .av__row.av__row--hl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--b3-border-radius);
+    box-shadow: 0 1px 2px var(--b3-border-color);
+    pointer-events: none;
+}
+
+.av[data-av-type="list"] .av__row > .av__cell[data-dtype="date"],
+.av[data-av-type="list"] .av__row > .av__cell[data-dtype="created"],
+.av[data-av-type="list"] .av__row > .av__cell[data-dtype="updated"],
+.av[data-av-type="list"] .av__row > .av__cell[data-dtype="number"] {
+    color: inherit;
+}
+
+.av__row--header {
+    border-bottom-color: var(--b3-theme-surface-lighter);
+    color: inherit;
+    font-weight: normal;
+}
+
+.av__gallery-item::before {
+    opacity: 1;
+}
+
+.av__gallery-item:hover:not(.av__gallery-item--select)::before {
+    background-color: var(--b3-theme-surface-light);
+}
+
+.av__gallery-content {
+    padding: 5px 4px;
+}
+
+.av__gallery-fields .av__cell[data-dtype="block"] .av__cellprimary {
+    font-weight: normal;
+}
+
+.av__gallery-name,
+.av__gallery-tip {
+    color: inherit;
+    opacity: .38;
+}
+
+.av__cell[data-dtype="number"],
+.av__cell[data-dtype="date"] {
+    font-variant-numeric: normal;
+}
+
+.av__cell--active.av__cell--select::after {
+    box-shadow: none;
+}
+
+.av__template-editor .custom-attr .b3-select:where(:not(:disabled, [aria-disabled="true"])):hover {
+    background-color: var(--b3-menu-background);
+    border-color: var(--b3-border-color);
+    box-shadow: none;
+}
+
+.av__template-editor .custom-attr .b3-select:focus {
+    border-color: var(--b3-theme-primary-light);
+    box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
+}
+
+.av__kanban--bg .av__kanban-group::before {
+    opacity: .16;
+}
+
+.av__kanban--bg .av__gallery-item {
+    position: relative;
+    box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
+}
+
+.av__kanban--bg .av__gallery-item::before {
+    background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
+    opacity: var(--b3-av-item-opacity, .26);
+}
+
+.av__kanban--bg .av__gallery-item:hover:not(.av__gallery-item--select)::before {
+    background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
+    opacity: var(--b3-av-item-opacity, .38);
+}
+
+.av__kanban--bg .av__gallery-cover {
+    border-bottom-color: var(--b3-av-kanban-background);
+}
+
+.av__kanban--bg .av__gallery-add {
+    box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
+}
+
+.av__kanban--bg .av__gallery-add::before {
+    opacity: .26;
+}
+
+.av__kanban--bg .av__gallery-add:hover::before {
+    background-color: var(--b3-av-kanban-background);
+    opacity: .38;
+}
+
+.av[data-av-type="calendar"] .av__calendar-day--today > span {
+    font-weight: normal;
+}
+
+.av[data-av-type="calendar"] .av__calendar-events {
+    gap: 3px 0;
+}
+
+.av[data-av-type="calendar"] .av__calendar-item {
+    background: color-mix(in srgb, var(--b3-av-calendar-background, var(--b3-theme-primary-lightest)) 50%, var(--b3-theme-background));
+}
+
+/* ==========================================================================
+ * 12. Mobile Rollback (_mobile.scss, _responsive.scss)
+ * ========================================================================== */
+.toolbar__icon--active {
+    color: inherit;
+    background-color: var(--b3-list-hover);
+}
+
+#menu .config--mobile .config-title {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+@container file-tree (min-width: 0px) {
+    .b3-list--mobile .file-tree__row {
+        --file-tree-indent: 22px;
+        --file-tree-offset: calc(var(--file-tree-depth) * var(--file-tree-indent));
+    }
+}
+
+#empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+#empty .b3-list-item {
+    width: 200px;
+    min-height: auto;
+}
+
+body.body--mobile .b3-snackbars {
+    --b3-snackbar-top: calc(var(--mobile-top-safe-area) + 35px);
+}
+
+.av__views--mobile > .block__icon:not(.av__mobile-view) {
+    --b3-icon-background-inset: 4px;
+    flex: initial;
+    min-width: auto;
+    padding-inline: 5px;
+}
+
+.av__views--mobile > .av__new {
+    --b3-av-new-padding: .5em;
+}
+
+.av__views--mobile > .av__new .b3-button {
+    min-width: auto;
+    min-height: 24px;
+}
+
+@media (max-width: 750px) {
+    .config-item .b3-label--inner > .fn__space + .b3-switch {
+        margin-inline-start: 0;
+    }
+}
