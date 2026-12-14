@@ -4,7 +4,7 @@
 
 A pure CSS theme for [SiYuan](https://github.com/siyuan-note/siyuan) that restores both the built-in **Daylight** (light) and **Midnight** (dark) visual styles to the classic appearance before [siyuan-note/siyuan#22056](https://github.com/siyuan-note/siyuan/issues/22056).
 
-![Basic Theme Preview](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme@main/assets/preview.png)
+![Basic Theme Preview](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme-siyuan@main/assets/preview.png)
 
 ## Features
 
@@ -20,8 +20,8 @@ A pure CSS theme for [SiYuan](https://github.com/siyuan-note/siyuan) that restor
 
 ## Installation
 
-1. Download `package.zip` from [Releases](https://github.com/wmy2981/basic-theme/releases) (or build it locally with `pnpm run build`).
-2. Extract `package.zip` directly into `{workspace}/conf/appearance/themes/basic-theme/` (ensure `theme.json` and `theme.css` sit directly inside that folder).
+1. Download `package.zip` from [Releases](https://github.com/wmy2981/basic-theme-siyuan/releases) (or build it locally with `pnpm run build`).
+2. Extract `package.zip` directly into `{workspace}/conf/appearance/themes/basic-theme-siyuan/` (ensure `theme.json` and `theme.css` sit directly inside that folder).
 3. Reload or restart SiYuan, then open **Settings → Appearance → Light theme / Dark theme** and select **Basic Theme**.
 
 ## Development & Verification

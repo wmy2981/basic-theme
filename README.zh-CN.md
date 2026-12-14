@@ -4,7 +4,7 @@
 
 一款面向 [思源笔记](https://github.com/siyuan-note/siyuan) 的纯样式主题，将内置 **浅色（Daylight）** 与 **深色（Midnight）** 主题的配色及界面样式完整还原至 [siyuan-note/siyuan#22056](https://github.com/siyuan-note/siyuan/issues/22056) 视觉改版之前的经典外观。
 
-![经典思源预览](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme@main/assets/preview.png)
+![经典思源预览](https://gcore.jsdelivr.net/gh/wmy2981/basic-theme-siyuan@main/assets/preview.png)
 
 ## 特性
 
@@ -20,8 +20,8 @@
 
 ## 安装方法
 
-1. 从 [Releases](https://github.com/wmy2981/basic-theme/releases) 下载 `package.zip`（或在仓库根目录运行 `pnpm run build` 本地打包）。
-2. 将 `package.zip` 直接解压至思源工作空间 `{workspace}/conf/appearance/themes/basic-theme/` 目录下（确保 `theme.json` 与 `theme.css` 直接位于该目录中）。
+1. 从 [Releases](https://github.com/wmy2981/basic-theme-siyuan/releases) 下载 `package.zip`（或在仓库根目录运行 `pnpm run build` 本地打包）。
+2. 将 `package.zip` 直接解压至思源工作空间 `{workspace}/conf/appearance/themes/basic-theme-siyuan/` 目录下（确保 `theme.json` 与 `theme.css` 直接位于该目录中）。
 3. 刷新或重启思源，在 **设置 → 外观 → 浅色主题 / 深色主题** 中选择 **经典思源**。
 
 ## 开发与校验

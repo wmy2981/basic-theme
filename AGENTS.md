@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本文件记录 `basic-theme`（经典思源 / Basic Theme）仓库的实际命令、目录结构、manifest 约束与已知限制。
+本文件记录 `basic-theme-siyuan`（经典思源 / Basic Theme）仓库的实际命令、目录结构、manifest 约束与已知限制。
 
 ## 项目定位
 
