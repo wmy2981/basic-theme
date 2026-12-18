@@ -91,8 +91,13 @@ html[data-theme-mode="light"] {
     --b3-switch-checked-hover: #d3e3fd;
     --b3-switch-checked-hover2: rgba(31, 31, 31, .06);
 
+    /* 下拉框 */
+    --b3-select-arrow: url("data:image/svg+xml;utf8,<svg fill='rgba(95, 99, 104, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center;
+    --b3-select-background: var(--b3-select-arrow) var(--b3-menu-background);
+
     /* 按钮与阴影 */
     --b3-button-background: var(--b3-theme-primary);
+    --b3-button-text-color: var(--b3-theme-primary);
     --b3-button-white-color: var(--b3-theme-primary);
     --b3-button-outline-color: var(--b3-theme-primary);
     --b3-button-outline-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
@@ -135,6 +140,7 @@ html[data-theme-mode="light"] {
 
 html[data-theme-mode="light"] .b3-typography .code-block,
 html[data-theme-mode="light"] .protyle-wysiwyg .code-block,
+html[data-theme-mode="light"] .table__cell-rich .code-block,
 html[data-theme-mode="light"] .mindmap-view__content .code-block {
     background-color: rgba(27, 31, 35, .05);
 }
@@ -215,7 +221,8 @@ html[data-theme-mode="dark"] {
     --b3-font-color6: var(--b3-theme-primary);
 
     /* 下拉菜单 */
-    --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(154, 160, 166, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-menu-background);
+    --b3-select-arrow: url("data:image/svg+xml;utf8,<svg fill='rgba(154, 160, 166, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center;
+    --b3-select-background: var(--b3-select-arrow) var(--b3-menu-background);
 
     /* switch */
     --b3-switch-background: #444746;
@@ -230,6 +237,7 @@ html[data-theme-mode="dark"] {
 
     /* 按钮与阴影 */
     --b3-button-background: var(--b3-theme-primary);
+    --b3-button-text-color: var(--b3-theme-primary);
     --b3-button-white-color: var(--b3-theme-primary);
     --b3-button-outline-color: var(--b3-theme-primary);
     --b3-button-outline-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
@@ -267,6 +275,11 @@ html[data-theme-mode="dark"] {
     --b3-embed-border-color: var(--b3-theme-on-surface-light);
     --b3-bq-background: transparent;
     --b3-bq-border-color: var(--b3-theme-surface-lighter);
+}
+
+html[data-theme-mode="light"] .b3-menu,
+html[data-theme-mode="dark"] .b3-menu {
+    --b3-select-background: var(--b3-select-arrow) var(--b3-menu-background);
 }
 
 /* ==========================================================================
@@ -357,15 +370,18 @@ button {
     box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
 }
 
-.b3-form__icon {
+.b3-form__icon,
+.b3-form__img {
     transition: box-shadow 120ms 0ms cubic-bezier(0, 0, .2, 1);
 }
 
-.b3-form__icon:hover {
+.b3-form__icon:hover,
+.b3-form__img:hover {
     box-shadow: inset 0 0 0 1px var(--b3-border-color), 0 0 0 .6px var(--b3-border-color);
 }
 
-.b3-form__icon:focus-within {
+.b3-form__icon:focus-within,
+.b3-form__img:focus-within {
     box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
 }
 
@@ -509,7 +525,7 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
  * 7. Layout, Sidebars, Tabs, Dock, File Tree, Topbar & Status Bar
  *    (_layout.scss, _list.scss, _main.scss)
  * ========================================================================== */
-.config__side {
+.config__panel > .config__side {
     background-color: transparent;
 }
 
@@ -562,17 +578,19 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 }
 
 .layout-tab-bar .item--focus {
-    color: inherit;
+    color: var(--b3-theme-on-surface);
     box-shadow: 0 0 0 1px var(--b3-border-color) inset;
 }
 
-.layout-tab-bar .item__text {
+.layout-tab-bar .item__text:not(.item__text--split),
+.layout-tab-bar .item__text--fade {
     text-overflow: clip;
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0) 0, #000 12px);
     -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0) 0, #000 12px);
 }
 
 .dock__item--active {
-    color: inherit;
+    color: var(--b3-theme-on-surface-light);
     background-color: var(--b3-toolbar-hover);
 }
 
@@ -737,6 +755,11 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
     border-radius: 0;
 }
 
+.b3-snackbar__close svg {
+    width: 100%;
+    height: 100%;
+}
+
 .b3-snackbar__close:hover,
 .b3-snackbar__close:focus-visible {
     background-color: transparent;
@@ -776,6 +799,8 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 .b3-typography span[data-type~="kbd"],
 .protyle-wysiwyg kbd,
 .protyle-wysiwyg span[data-type~="kbd"],
+.table__cell-rich kbd,
+.table__cell-rich span[data-type~="kbd"],
 .mindmap-view__content kbd,
 .mindmap-view__content span[data-type~="kbd"] {
     padding: 2px 4px;
@@ -789,31 +814,44 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
     margin: 0 8px 0 4px;
 }
 
-.fn__progress > span {
+.fn__progress > div {
     animation-duration: 450ms;
 }
 
-.b3-typography .code-block:not(pre) .protyle-icon,
-.protyle-wysiwyg .code-block:not(pre) .protyle-icon,
-.mindmap-view__content .code-block:not(pre) .protyle-icon {
-    background-color: var(--b3-theme-background-light);
-    color: var(--b3-theme-on-surface);
+.b3-typography .code-block:not(pre) .protyle-action .protyle-icon,
+.protyle-wysiwyg .code-block:not(pre) .protyle-action .protyle-icon,
+.table__cell-rich .code-block:not(pre) .protyle-action .protyle-icon,
+.mindmap-view__content .code-block:not(pre) .protyle-action .protyle-icon {
+    background-color: var(--b3-theme-on-surface);
+    color: var(--b3-theme-surface);
+}
+
+.b3-typography .code-block:not(pre) .protyle-action .protyle-icon:hover,
+.protyle-wysiwyg .code-block:not(pre) .protyle-action .protyle-icon:hover,
+.table__cell-rich .code-block:not(pre) .protyle-action .protyle-icon:hover,
+.mindmap-view__content .code-block:not(pre) .protyle-action .protyle-icon:hover {
+    background-color: var(--b3-theme-on-background);
+    color: var(--b3-theme-background);
 }
 
 .b3-typography span[data-type~="tag"]:not(:hover),
 .b3-typography span[data-type~="a"]:not(:hover),
 .protyle-wysiwyg span[data-type~="tag"]:not(:hover),
 .protyle-wysiwyg span[data-type~="a"]:not(:hover),
+.table__cell-rich span[data-type~="tag"]:not(:hover),
+.table__cell-rich span[data-type~="a"]:not(:hover),
 .mindmap-view__content span[data-type~="tag"]:not(:hover),
 .mindmap-view__content span[data-type~="a"]:not(:hover) {
     border-bottom-color: currentColor;
 }
 
-.b3-typography span[data-type~="block-ref"],
+.b3-typography span[data-type~="block-ref"]:not(.av__celltext),
 .b3-typography span[data-type~="file-annotation-ref"],
-.protyle-wysiwyg span[data-type~="block-ref"],
+.protyle-wysiwyg span[data-type~="block-ref"]:not(.av__celltext),
 .protyle-wysiwyg span[data-type~="file-annotation-ref"],
-.mindmap-view__content span[data-type~="block-ref"],
+.table__cell-rich span[data-type~="block-ref"]:not(.av__celltext),
+.table__cell-rich span[data-type~="file-annotation-ref"],
+.mindmap-view__content span[data-type~="block-ref"]:not(.av__celltext),
 .mindmap-view__content span[data-type~="file-annotation-ref"] {
     background-image: repeating-linear-gradient(to right, var(--protyle-ref-line-color) 0 6px, transparent 6px 9px);
 }
@@ -834,7 +872,10 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 .protyle-background .b3-chips__doctag,
 .protyle-background__ia > .protyle-background__action {
     display: flex;
+    flex-wrap: nowrap;
+    align-items: normal;
     vertical-align: baseline;
+    max-width: none;
 }
 
 .protyle-title > .protyle-attr {
@@ -845,6 +886,7 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 
 .protyle-title > .protyle-attr > div:not(.protyle-attr--refcount) {
     overflow: visible;
+    white-space: normal;
     text-overflow: clip;
     border-radius: 0;
 }
@@ -867,6 +909,22 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 
 .protyle-preview__action button {
     margin: 0 10px;
+    padding: 0 7px;
+    border-radius: 0;
+    line-height: 20px;
+    background-color: var(--b3-theme-surface);
+    color: var(--b3-theme-on-surface);
+}
+
+.protyle-preview__action button:where(:not(:disabled, [aria-disabled="true"])):hover {
+    color: var(--b3-theme-primary);
+    background-color: var(--b3-theme-surface);
+    box-shadow: none;
+}
+
+.protyle-preview__action button:where(:not(:disabled, [aria-disabled="true"])):active {
+    background-color: var(--b3-theme-surface);
+    box-shadow: none;
 }
 
 .protyle-preview__action button.protyle-preview__action--current {
@@ -874,8 +932,10 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
     background-color: var(--b3-theme-surface);
 }
 
-.protyle-preview__action button:focus {
+.protyle-preview__action button:focus,
+.protyle-preview__action button:focus-visible {
     outline: none;
+    box-shadow: none;
 }
 
 .mindmap-view__relation--selected {
@@ -906,6 +966,7 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
     color: inherit;
 }
 
+.av[data-av-type="list"] .av__row.av__row--select::before,
 .av[data-av-type="list"] .av__row.av__row--hl::before {
     content: "";
     position: absolute;
@@ -936,7 +997,7 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
     background-color: var(--b3-theme-surface-light);
 }
 
-.av__gallery-content {
+.av__gallery-fields {
     padding: 5px 4px;
 }
 
@@ -956,15 +1017,22 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
 }
 
 .av__cell--active.av__cell--select::after {
-    box-shadow: none;
+    box-shadow: 0 0 0 2px var(--b3-theme-primary-lighter);
 }
 
+.av__template-editor .custom-attr .b3-text-field,
+.av__template-editor .custom-attr .b3-select {
+    transition: none;
+}
+
+.av__template-editor .custom-attr .b3-text-field:where(:not(:disabled, [aria-disabled="true"])):hover,
 .av__template-editor .custom-attr .b3-select:where(:not(:disabled, [aria-disabled="true"])):hover {
     background-color: var(--b3-menu-background);
-    border-color: var(--b3-border-color);
+    border-color: var(--b3-theme-surface-lighter);
     box-shadow: none;
 }
 
+.av__template-editor .custom-attr .b3-text-field:focus,
 .av__template-editor .custom-attr .b3-select:focus {
     border-color: var(--b3-theme-primary-light);
     box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
@@ -1022,10 +1090,12 @@ label:hover .b3-switch:checked:not(:disabled, [aria-disabled="true"])::after,
  * 12. Mobile Rollback (_mobile.scss, _responsive.scss)
  * ========================================================================== */
 .toolbar__icon--active {
-    color: inherit;
+    color: var(--b3-theme-on-surface);
     background-color: var(--b3-list-hover);
 }
 
+#model .config-title,
+#menu .config-title,
 #menu .config--mobile .config-title {
     font-size: 13px;
     font-weight: normal;
@@ -1071,6 +1141,8 @@ body.body--mobile .b3-snackbars {
 }
 
 @media (max-width: 750px) {
+    .config-item > .fn__space + .b3-switch,
+    .config-item > .fn__flex > .fn__space + .b3-switch,
     .config-item .b3-label--inner > .fn__space + .b3-switch {
         margin-inline-start: 0;
     }
